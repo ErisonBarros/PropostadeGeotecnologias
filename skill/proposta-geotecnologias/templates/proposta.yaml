@@ -139,7 +139,8 @@ responsavel_tecnico:
   cpf: ""
   email: ""
   telefone: ""
-  art_inclusa: true
+  art_inclusa: true           # true: taxa de ART nos honorários; false: por conta do proprietário
+  assinaturas: true           # false: omite os blocos de assinatura (seção 11)
   local_assinatura: "Recife/PE"
 
 # Observações internas (não vão para o documento; use para registrar pendências)

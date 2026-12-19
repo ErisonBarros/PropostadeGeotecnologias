@@ -68,7 +68,11 @@ Rua Alfredo Coutinho, 95 — Poço, Cx. Postal 1299 — Recife/PE — CEP 52061-
 8. Condições de pagamento — tabela etapa/%/valor
 9. Premissas, responsabilidades e exclusões
 10. Validade e disposições gerais
-11. Responsabilidade técnica e assinatura — texto da ART + blocos contratada/contratante
+11. Responsabilidade técnica e assinatura — texto da ART + blocos contratada/contratante.
+   Com `responsavel_tecnico.assinaturas: false`, o título passa a “Responsabilidade técnica”,
+   os blocos de assinatura são omitidos e o aceite é feito por aceite formal do contratante.
+   Com `art_inclusa: false`, a proposta declara que a taxa de ART (CREA-PE) é do proprietário;
+   taxas de ART e de CIM (cadastro imobiliário municipal) entram em 7.4 como informativas (R$ 0).
 
 Não altere a ordem nem remova seções: o arquivo Markdown de arquivo e o DOCX devem manter
 numeração idêntica, pois são comparados em revisões.

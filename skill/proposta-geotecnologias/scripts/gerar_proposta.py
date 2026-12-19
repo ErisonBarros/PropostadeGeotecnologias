@@ -694,18 +694,28 @@ def gerar_docx(d: dict, calc: dict, destino: Path) -> Path:
         par(doc, str(txt))
 
     # ---- 11. responsabilidade técnica
-    titulo_secao(doc, "11", "Responsabilidade técnica e assinatura")
+    com_assinatura = rt.get("assinaturas", True)
+    titulo_secao(doc, "11", "Responsabilidade técnica e assinatura" if com_assinatura
+                 else "Responsabilidade técnica")
     if rt.get("nome"):
+        if rt.get("art_inclusa", True):
+            final = ", cujo recolhimento integra o valor desta proposta."
+        else:
+            final = (", sendo o valor da respectiva taxa de ART de responsabilidade do "
+                     "proprietário/contratante, quando necessária.")
         par(doc, f"Os serviços serão executados sob a responsabilidade técnica de "
                  f"{rt.get('nome')}, {rt.get('titulo','')}"
                  + (f", registrado no {rt.get('crea')}" if rt.get("crea") else "")
                  + ", com emissão da respectiva Anotação de Responsabilidade Técnica (ART) "
-                   "junto ao CREA-PE, cujo recolhimento integra o valor desta proposta."
-                 if rt.get("art_inclusa", True) else "")
-    par(doc, "Aprovada a proposta, este documento passa a integrar o contrato de prestação de "
-             "serviços, mediante assinatura das partes abaixo identificadas.")
-    assinaturas(doc, rt, cli, rt.get("local_assinatura") or d["proposta"].get("local_data") or "",
-                C.data_longa(dt))
+                   "junto ao CREA-PE" + final)
+    if com_assinatura:
+        par(doc, "Aprovada a proposta, este documento passa a integrar o contrato de prestação "
+                 "de serviços, mediante assinatura das partes abaixo identificadas.")
+        assinaturas(doc, rt, cli, rt.get("local_assinatura") or d["proposta"].get("local_data") or "",
+                    C.data_longa(dt))
+    else:
+        par(doc, "Aprovada a proposta, este documento passa a integrar o contrato de prestação "
+                 "de serviços, mediante aceite formal do contratante.")
 
     destino.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(destino))
@@ -949,19 +959,24 @@ def gerar_markdown(d: dict, calc: dict) -> str:
         L.append(str(txt))
         L.append("")
 
-    L.append("## 11. Responsabilidade técnica e assinatura")
+    com_assinatura = rt.get("assinaturas", True)
+    L.append("## 11. Responsabilidade técnica" + (" e assinatura" if com_assinatura else ""))
     L.append("")
     if rt.get("nome"):
         L.append(f"Responsável técnico: **{rt.get('nome')}** — {rt.get('titulo','')}"
                  + (f" — CREA {rt.get('crea')}" if rt.get("crea") else ""))
         L.append("")
-    L.append("| CONTRATADA | CONTRATANTE |")
-    L.append("|---|---|")
-    L.append(f"| {rt.get('nome','')} | {cli.get('nome','')} |")
-    L.append(f"| {rt.get('titulo','')} | {cli.get('documento','')} |")
-    L.append("")
-    L.append(f"{rt.get('local_assinatura') or 'Recife/PE'}, {C.data_longa(dt)}.")
-    L.append("")
+        L.append("Taxa de ART integrada aos honorários." if rt.get("art_inclusa", True) else
+                 "Taxa de ART por conta do proprietário/contratante, quando necessária.")
+        L.append("")
+    if com_assinatura:
+        L.append("| CONTRATADA | CONTRATANTE |")
+        L.append("|---|---|")
+        L.append(f"| {rt.get('nome','')} | {cli.get('nome','')} |")
+        L.append(f"| {rt.get('titulo','')} | {cli.get('documento','')} |")
+        L.append("")
+        L.append(f"{rt.get('local_assinatura') or 'Recife/PE'}, {C.data_longa(dt)}.")
+        L.append("")
     L.append("---")
     L.append("")
     L.append("*Documento gerado pela skill `proposta-geotecnologias` — cópia de arquivo em "
