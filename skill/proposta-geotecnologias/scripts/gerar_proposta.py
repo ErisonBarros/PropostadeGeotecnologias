@@ -228,7 +228,11 @@ def montar_folha(doc) -> None:
     for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
         rfonts.set(qn(attr), FONTE)
 
-    # ---- cabeçalho: faixa com logotipo, ancorada na página (sangria total)
+    # ---- cabeçalho: timbrado integral A4 (timbrado.png) ancorado na página;
+    # ausente -> faixas legadas cabecalho.png + rodape.png (compatibilidade)
+    timbre_integral = (C.IDENTIDADE / "timbrado.png").exists()
+    if timbre_integral:
+        sec.footer_distance = Cm(2.45)  # numeração logo acima da linha de contatos
     hdr = sec.header
     hdr.is_linked_to_previous = False
     p = hdr.paragraphs[0]
@@ -237,7 +241,8 @@ def montar_folha(doc) -> None:
     pf.space_after = Pt(0)
     pf.line_spacing = 1
     p.add_run().font.size = Pt(1)
-    _imagem_pagina(p, C.IDENTIDADE / "cabecalho.png", 21.0, 0.0)
+    _imagem_pagina(p, C.IDENTIDADE / ("timbrado.png" if timbre_integral else "cabecalho.png"),
+                   21.0, 0.0)
 
     # ---- rodapé: numeração acima da faixa de contato
     ftr = sec.footer
@@ -258,14 +263,15 @@ def montar_folha(doc) -> None:
         run.font.size = Pt(7.5)
         run.font.color.rgb = RGBColor.from_string(CINZA)
 
-    altura_faixa = 21.0 * 135 / 1300  # proporção da arte de rodapé
-    pimg = ftr.add_paragraph()
-    pf = pimg.paragraph_format
-    pf.space_before = Pt(0)
-    pf.space_after = Pt(0)
-    pf.line_spacing = 1
-    pimg.add_run().font.size = Pt(1)
-    _imagem_pagina(pimg, C.IDENTIDADE / "rodape.png", 21.0, 29.7 - altura_faixa)
+    if not timbre_integral:
+        altura_faixa = 21.0 * 135 / 1300  # proporção da arte de rodapé
+        pimg = ftr.add_paragraph()
+        pf = pimg.paragraph_format
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(0)
+        pf.line_spacing = 1
+        pimg.add_run().font.size = Pt(1)
+        _imagem_pagina(pimg, C.IDENTIDADE / "rodape.png", 21.0, 29.7 - altura_faixa)
 
 
 def titulo_secao(doc, numero: str, texto: str) -> None:

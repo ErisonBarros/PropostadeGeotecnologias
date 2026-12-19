@@ -1,7 +1,14 @@
 # Layout e identidade — folha modelo R. Oliveira Consultoria
 
-Especificação extraída do arquivo `PROPOSTA_FOLHA MODELO.docx` do repositório
-`ErisonBarros/PropostadeGeotecnologias` (folha modelo = papel timbrado; o corpo é livre).
+Especificação da folha de proposta (folha modelo = papel timbrado; o corpo é livre).
+
+**Versão vigente (desde 18/12/2026):** papel timbrado oficial `Papel_Timbrado.pdf`
+(CorelDRAW 2020, set/2022), fornecido pelo Prof. Erison. O PDF original está em
+`templates/identidade/timbrado.pdf` e a versão raster (300 dpi) em `timbrado.png`. Quando
+`timbrado.png` existe, o script o usa como **fundo integral da página**; as faixas legadas
+`cabecalho.png` + `rodape.png` (extraídas de `PROPOSTA_FOLHA MODELO.docx`) só são usadas como
+fallback se `timbrado.png` for removido.
+
 O script `scripts/gerar_proposta.py` já implementa tudo abaixo — consulte este arquivo apenas
 para alterar a arte, conferir medidas ou explicar o padrão ao usuário.
 
@@ -11,24 +18,28 @@ para alterar a arte, conferir medidas ou explicar o padrão ao usuário.
 |---|---|
 | Papel | A4 — 21,0 × 29,7 cm |
 | Margens | 2,0 cm (laterais), 4,0 cm (topo), 3,35 cm (base) |
-| Distância do cabeçalho | 0 cm (arte sangrada na borda superior) |
-| Distância do rodapé | 2,35 cm (numeração acima da faixa de contato) |
+| Distância do cabeçalho | 0 cm (timbrado ancorado em (0, 0)) |
+| Distância do rodapé | 2,45 cm com timbrado integral (numeração em ~27,0 cm, acima dos contatos) / 2,35 cm com faixas legadas |
 
 ## Arte do timbre
 
 | Elemento | Arquivo | Dimensão na página | Cor dominante |
 |---|---|---|---|
-| Faixa superior (logotipo R / OLIVEIRA — Regularização de Imóveis) | `templates/identidade/cabecalho.png` | 21,0 × 3,01 cm, ancorada em (0, 0) | azul-marinho `#050A30` |
-| Faixa inferior (contatos) | `templates/identidade/rodape.png` | 21,0 × 2,18 cm, ancorada na base | azul `#03406D` |
+| Timbrado integral (faixa superior com logotipo R / OLIVEIRA — Consultoria em Regularização de Imóveis; contatos no pé; barra azul inferior) | `templates/identidade/timbrado.png` (gerado de `timbrado.pdf`, 300 dpi) | 21,0 × 29,69 cm, ancorado em (0, 0), atrás do texto | azul-marinho `#0D0E31` (faixa) · azul `#0C3860` (barra inferior) |
+| Faixa superior legada | `templates/identidade/cabecalho.png` | 21,0 × 3,01 cm (fallback) | azul-marinho `#050A30` |
+| Faixa inferior legada (contatos) | `templates/identidade/rodape.png` | 21,0 × 2,18 cm (fallback) | azul `#03406D` |
 | Logotipo quadrado (uso avulso: capas, apresentações) | `templates/identidade/logo.png` | livre | grafite `#333333` |
 
-As duas faixas são inseridas como **imagem ancorada relativa à página** (`wp:anchor`), não como
-imagem inline — é o que garante sangria total em Word e LibreOffice. Se substituir a arte,
-mantenha a proporção 1298:186 (cabeçalho) e 1300:135 (rodapé) para não distorcer o timbre.
+O timbrado é inserido como **imagem ancorada relativa à página** (`wp:anchor`, `behindDoc=1`),
+não como imagem inline — é o que garante sangria total em Word e LibreOffice. Para substituir a
+arte: troque `timbrado.pdf`, gere `timbrado.png` com `pdftoppm -r 300 -png -singlefile` e mantenha
+a proporção 0,707 (A4) para não distorcer. Área útil do corpo: de 4,0 cm a 26,35 cm (conteúdo
+acima dos contatos, que começam em ~27,4 cm).
 
-Contatos impressos na faixa inferior (não repetir no corpo sem necessidade):
-Praça Pedro Coutinho, 56 — Anexo Aderita Rosa de Oliveira, Loja 02, Centro, Paudalho/PE,
-CEP 55.825-000 · (81) 98157-1227 · rodrigocabral@uol.com.br · @r.oliveiraconsultoria.
+Contatos impressos no timbrado (não repetir no corpo sem necessidade), transcritos do
+`Papel_Timbrado.pdf`: (81) 8157-1227 (número como consta na arte — confirmar se falta o dígito
+9) · @r.oliveiraconsultoria · rodrigocabral@uol.com.br · roliveiraconsultoria.com.br ·
+Rua Alfredo Coutinho, 95 — Poço, Cx. Postal 1299 — Recife/PE — CEP 52061-130.
 
 ## Tipografia e cores
 
