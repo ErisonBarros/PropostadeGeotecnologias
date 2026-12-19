@@ -41,7 +41,7 @@ bloco de perguntas. Obrigatórios para gerar:
 | `objeto.resumo` | descrição objetiva do serviço |
 | `investimento.honorarios` | ao menos um item com quantidade e valor unitário |
 | `pagamento.condicoes` | percentuais que somam 100% (padrão 40/30/30) |
-| `responsavel_tecnico.nome` e `crea` | para a ART e a assinatura |
+| `responsavel_tecnico.nome` e `crea` | para a ART e a assinatura. **Padrão: `[Responsável Técnico]` / `[CREA-PE nº ____]`** — não inserir o nome do Prof. Erison nem outro nome pessoal sem instrução explícita |
 
 Recomendados: `imovel` (denominação, município/UF, matrícula, área em ha, perímetro, vértices),
 `escopo.entregaveis`, `escopo.nao_inclusos`, `metodologia.normas`, `cronograma`, `premissas`.

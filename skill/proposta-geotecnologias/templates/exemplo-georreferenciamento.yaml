@@ -187,11 +187,11 @@ disposicoes:
   - "Alterações de escopo somente serão executadas mediante aditivo contratual e orçamento complementar aprovado pelas partes."
 
 responsavel_tecnico:
-  nome: "Erison Rosa de Oliveira Barros"
+  nome: "[Responsável Técnico]"
   titulo: "Engenheiro Cartógrafo"
-  crea: "CREA-PE 0000000000"
-  email: "erison.barros@ufpe.br"
-  telefone: "(81) 98157-1227"
+  crea: "[CREA-PE nº ____]"
+  email: ""
+  telefone: ""
   art_inclusa: true
   local_assinatura: "Recife/PE"
 

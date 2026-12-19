@@ -133,9 +133,11 @@ disposicoes:                    # parágrafos adicionais (opcional)
   - ""
 
 responsavel_tecnico:
-  nome: "Erison Rosa de Oliveira Barros"
+  # Padrão (decisão de 18/12/2026): NÃO inserir nome pessoal; usar placeholders
+  # até o responsável técnico ser informado para a proposta concreta.
+  nome: "[Responsável Técnico]"
   titulo: "Engenheiro Cartógrafo"
-  crea: "CREA-PE 0000000000"
+  crea: "[CREA-PE nº ____]"
   cpf: ""
   email: ""
   telefone: ""
